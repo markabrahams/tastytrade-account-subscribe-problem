@@ -3,7 +3,8 @@
  * This mirrors the pattern used in the shakazulu codebase
  */
 
-import TastytradeClient from '@tastytrade/api';
+import TastytradeApi from '@tastytrade/api';
+const TastytradeClient = (TastytradeApi as any).default || TastytradeApi;
 import { getConfig, timeoutPromise, stopAccountStreamer, Config } from './shared.js';
 
 async function runTest1(config: Config) {

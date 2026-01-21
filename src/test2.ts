@@ -5,7 +5,8 @@
  * Note: This test will hang if subscribeToAccounts() hangs (no timeout handling)
  */
 
-import TastytradeClient from '@tastytrade/api';
+import TastytradeApi from '@tastytrade/api';
+const TastytradeClient = (TastytradeApi as any).default || TastytradeApi;
 import _ from 'lodash';
 import { getConfig, getBaseUrl, getStreamerUrl } from './shared.js';
 
