@@ -32,7 +32,7 @@ async function main() {
     console.log();
 
     console.log('Creating TastytradeClient...');
-    const tastytradeClient = new TastytradeClient({baseUrl, accountStreamerUrl});
+    const tastytradeClient = new TastytradeClient(baseUrl, accountStreamerUrl);
     console.log('✓ TastytradeClient created');
     console.log();
 
