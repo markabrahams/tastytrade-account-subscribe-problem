@@ -3,7 +3,7 @@
  * This mirrors the pattern used in the shakazulu codebase
  */
 
-import TastytradeClient, { LogLevel } from '@tastytrade/api';
+import TastytradeClient, { ClientConfig, LogLevel } from '@tastytrade/api';
 import { getConfig, timeoutPromise, stopAccountStreamer, Config } from './shared.js';
 
 async function runTest1(config: Config) {
@@ -17,9 +17,25 @@ async function runTest1(config: Config) {
     console.log();
 
     // Initialize client based on environment
-    const baseConfig = config.environment === 'sandbox' 
-        ? TastytradeClient.SandboxConfig
-        : TastytradeClient.ProdConfig;
+    // version 6
+    // const baseConfig = config.environment === 'sandbox' 
+    //     ? TastytradeClient.SandboxConfig
+    //     : TastytradeClient.ProdConfig;
+
+    // version 5 
+    let baseConfig: ClientConfig;
+    if ( config.environment === 'sandbox' ) {
+        baseConfig = {
+            baseUrl: 'https://api.cert.tastyworks.com',
+            accountStreamerUrl: 'wss://streamer.cert.tastyworks.com'
+        }
+    } else {
+        baseConfig = {
+            baseUrl: 'https://api.tastyworks.com',
+            accountStreamerUrl: 'wss://streamer.tastyworks.com'
+        }
+    }
+
 
     const tastyClient = new TastytradeClient({
         ...baseConfig,
